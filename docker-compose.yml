@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: locloc-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: locloc_db
+      POSTGRES_USER: locloc_postgres
+      POSTGRES_PASSWORD: locloc_postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
