@@ -3,8 +3,8 @@ package com.example.locloc_project.controller;
 import com.example.locloc_project.entity.Listing;
 import com.example.locloc_project.entity.ListingFilter;
 import com.example.locloc_project.entity.User;
-import com.example.locloc_project.entity.dto.ListingRequest;
-import com.example.locloc_project.entity.dto.ListingResponse;
+import com.example.locloc_project.dto.ListingRequest;
+import com.example.locloc_project.dto.ListingResponse;
 import com.example.locloc_project.mapper.ListingMapper;
 import com.example.locloc_project.service.ListingService;
 import com.example.locloc_project.service.UserService;
@@ -17,8 +17,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/listings")

@@ -1,8 +1,8 @@
 package com.example.locloc_project.controller;
 
 import com.example.locloc_project.entity.Payment;
-import com.example.locloc_project.entity.dto.PaymentRequest;
-import com.example.locloc_project.entity.dto.PaymentResponse;
+import com.example.locloc_project.dto.PaymentRequest;
+import com.example.locloc_project.dto.PaymentResponse;
 import com.example.locloc_project.mapper.PaymentMapper;
 import com.example.locloc_project.service.PaymentService;
 import io.swagger.v3.oas.annotations.Operation;

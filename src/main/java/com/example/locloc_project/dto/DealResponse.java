@@ -1,13 +1,12 @@
-package com.example.locloc_project.entity.dto;
+package com.example.locloc_project.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @AllArgsConstructor
 @Data
-public class RequestResponse {
+public class DealResponse {
 
     private Long id;
     private String status;
-    private String type;
 }
