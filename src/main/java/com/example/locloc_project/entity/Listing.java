@@ -1,8 +1,12 @@
 package com.example.locloc_project.entity;
 
 import com.example.locloc_project.enums.ListingStatus;
+import com.example.locloc_project.enums.ListingType;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -16,6 +20,7 @@ public class Listing {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 150)
     private String title;
 
     @Column(length = 1000)
@@ -23,15 +28,20 @@ public class Listing {
 
     private Double price;
 
-    private String type;
+    @Enumerated(EnumType.STRING)
+    private ListingType type;
 
     @Enumerated(EnumType.STRING)
     private ListingStatus status;
 
-    private String city;
+    @CreationTimestamp
+    private LocalDateTime createdAt;
 
+    private LocalDateTime submittedAt;
+
+    private LocalDateTime reviewedAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "owner_id", nullable = false)
-    private User owner;
+    @JoinColumn(name = "property_id", nullable = false)
+    private Property property;
 }

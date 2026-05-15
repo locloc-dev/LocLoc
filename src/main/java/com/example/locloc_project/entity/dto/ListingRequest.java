@@ -1,5 +1,6 @@
 package com.example.locloc_project.entity.dto;
 
+import com.example.locloc_project.enums.ListingType;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,6 +19,9 @@ public class ListingRequest {
     @Positive(message = "Price must be positive")
     private Double price;
 
-    @NotBlank(message = "Type is required")
-    private String type;
+    @NotNull(message = "Type is required")
+    private ListingType type;
+
+    @NotNull(message = "PropertyId is required")
+    private Long propertyId;
 }
