@@ -38,10 +38,10 @@ public class DealServiceImpl implements DealService {
             throw new RuntimeException("Request must be accepted");
         }
 
-        if (!request.getListing().getOwner().getId().equals(currentUser.getId())) {
-            log.error("Unauthorized deal creation attempt by user {}", currentUser.getId());
-            throw new RuntimeException("You are not the owner of this listing");
-        }
+//        if (!request.getListing().getOwner().getId().equals(currentUser.getId())) {
+//            log.error("Unauthorized deal creation attempt by user {}", currentUser.getId());
+//            throw new RuntimeException("You are not the owner of this listing");
+//        }
 
         if (dealRepository.findByRequestId(requestId).isPresent()) {
             log.error("Deal already exists for this request");

@@ -68,10 +68,10 @@ public class RequestServiceImpl implements RequestService {
 
         Request request = requestRepository.findById(requestId).orElseThrow(() -> new RuntimeException("Request not found"));
 
-        if (!request.getListing().getOwner().getId().equals(currentUser.getId())) {
-            log.error("Unauthorized attempt to accept request {}", requestId);
-            throw new RuntimeException("You are not the owner of this listing");
-        }
+//        if (!request.getListing().getOwner().getId().equals(currentUser.getId())) {
+//            log.error("Unauthorized attempt to accept request {}", requestId);
+//            throw new RuntimeException("You are not the owner of this listing");
+//        }
 
         request.setStatus(RequestStatus.ACCEPTED);
 
@@ -86,9 +86,9 @@ public class RequestServiceImpl implements RequestService {
         Request request = requestRepository.findById(requestId)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
 
-        if (!request.getListing().getOwner().getId().equals(currentUser.getId())) {
-            throw new RuntimeException("Not allowed");
-        }
+//        if (!request.getListing().getOwner().getId().equals(currentUser.getId())) {
+//            throw new RuntimeException("Not allowed");
+//        }
 
         request.setStatus(RequestStatus.REJECTED);
 

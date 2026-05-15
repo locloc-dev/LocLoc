@@ -1,7 +1,8 @@
 package com.example.locloc_project.service;
 
-import com.example.locloc_project.entity.Listing;
-import com.example.locloc_project.entity.ListingFilter;
+import com.example.locloc_project.filter.ListingFilter;
+import com.example.locloc_project.entity.dto.ListingRequest;
+import com.example.locloc_project.entity.dto.ListingResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -9,13 +10,21 @@ import java.util.List;
 
 public interface ListingService {
 
-    Listing createListing(Listing listing, Long ownerId);
+    // Owner
+    ListingResponse createListing(ListingRequest listing, Long ownerId);
+    ListingResponse updateListing(Long id, ListingRequest request, Long ownerId);
+    ListingResponse submitListing(Long id, Long ownerId);
+    void deleteListing(Long id, Long ownerId);
+    List<ListingResponse> getMyListings(Long ownerId);
 
-    Page<Listing> getApprovedListings(Pageable pageable);
+    // ADMIN
+    Page<ListingResponse> getPendingListings(Pageable pageable);
+    ListingResponse approveListing(Long id);
+    ListingResponse rejectListing(Long id);
+    ListingResponse markAsRented(Long id);
 
-    Listing approveListing(Long listingId);
+    // TENANT + PUBLIC
+    Page<ListingResponse> searchListings(ListingFilter filter, Pageable pageable);
+    ListingResponse getListingById(Long id);
 
-    Listing rejectListing(Long listingId);
-
-    Page<Listing> searchListings(ListingFilter filter, Pageable pageable);
 }
