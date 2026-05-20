@@ -1,8 +1,8 @@
 package com.example.locloc_project.service;
 
 
+import com.example.locloc_project.dto.PropertyResponse;
 import com.example.locloc_project.entity.dto.PropertyRequest;
-import com.example.locloc_project.entity.dto.PropertyResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

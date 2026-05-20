@@ -1,9 +1,9 @@
 package com.example.locloc_project.service.Impl;
 
+import com.example.locloc_project.dto.ListingRequest;
+import com.example.locloc_project.dto.ListingResponse;
 import com.example.locloc_project.entity.Listing;
 import com.example.locloc_project.entity.Property;
-import com.example.locloc_project.entity.dto.ListingRequest;
-import com.example.locloc_project.entity.dto.ListingResponse;
 import com.example.locloc_project.filter.ListingFilter;
 import com.example.locloc_project.enums.ListingStatus;
 import com.example.locloc_project.mapper.ListingMapper;

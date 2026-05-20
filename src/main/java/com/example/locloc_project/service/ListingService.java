@@ -1,8 +1,8 @@
 package com.example.locloc_project.service;
 
+import com.example.locloc_project.dto.ListingRequest;
+import com.example.locloc_project.dto.ListingResponse;
 import com.example.locloc_project.filter.ListingFilter;
-import com.example.locloc_project.entity.dto.ListingRequest;
-import com.example.locloc_project.entity.dto.ListingResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

@@ -1,7 +1,7 @@
 package com.example.locloc_project.mapper;
 
+import com.example.locloc_project.dto.PropertyResponse;
 import com.example.locloc_project.entity.Property;
-import com.example.locloc_project.entity.dto.PropertyResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

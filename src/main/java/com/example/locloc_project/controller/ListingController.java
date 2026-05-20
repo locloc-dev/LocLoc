@@ -1,13 +1,10 @@
 package com.example.locloc_project.controller;
 
-import com.example.locloc_project.entity.ListingFilter;
-import com.example.locloc_project.entity.dto.ListingRequest;
-import com.example.locloc_project.entity.dto.ListingResponse;
-import com.example.locloc_project.service.ListingService;
-import com.example.locloc_project.enums.ListingType;
+
+import com.example.locloc_project.dto.ListingRequest;
+import com.example.locloc_project.dto.ListingResponse;
 import com.example.locloc_project.filter.ListingFilter;
-import com.example.locloc_project.entity.dto.ListingRequest;
-import com.example.locloc_project.entity.dto.ListingResponse;
+import com.example.locloc_project.service.ListingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -103,11 +100,8 @@ public class ListingController {
     // TENANT + PUBLIC
     @Operation(summary = "Search listings with filters and pagination")
     @GetMapping("/search")
-    public Page<ListingResponse> searchListings(
-            @ModelAttribute ListingFilter filter,
-            Pageable pageable) {
+    public ResponseEntity<Page<ListingResponse>> searchListings(@ModelAttribute ListingFilter filter, Pageable pageable) {
 
-        ListingFilter filter = new ListingFilter(minPrice, maxPrice, type, keyword, city);
         return ResponseEntity.ok(listingService.searchListings(filter, pageable));
     }
 

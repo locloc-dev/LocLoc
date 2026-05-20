@@ -1,7 +1,7 @@
 package com.example.locloc_project.controller;
 
+import com.example.locloc_project.dto.PropertyResponse;
 import com.example.locloc_project.entity.dto.PropertyRequest;
-import com.example.locloc_project.entity.dto.PropertyResponse;
 import com.example.locloc_project.service.PropertyService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
