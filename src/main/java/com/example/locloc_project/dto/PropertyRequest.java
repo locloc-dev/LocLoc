@@ -5,9 +5,8 @@ import lombok.Data;
 
 @AllArgsConstructor
 @Data
-public class RequestResponse {
-
-    private Long id;
-    private String status;
-    private String type;
+public class PropertyRequest {
+    private String description;
+    private String address;
+    private String city;
 }

@@ -1,4 +1,4 @@
-package com.example.locloc_project.entity.dto;
+package com.example.locloc_project.dto;
 
 import com.example.locloc_project.enums.ListingStatus;
 import com.example.locloc_project.enums.ListingType;

@@ -1,9 +1,8 @@
 package com.example.locloc_project.controller;
 
-import com.example.locloc_project.entity.Request;
 import com.example.locloc_project.entity.User;
-import com.example.locloc_project.entity.dto.RequestCreateDTO;
-import com.example.locloc_project.entity.dto.RequestResponse;
+import com.example.locloc_project.dto.RequestCreateDTO;
+import com.example.locloc_project.dto.RequestResponse;
 import com.example.locloc_project.enums.RequestType;
 import com.example.locloc_project.mapper.RequestMapper;
 import com.example.locloc_project.service.RequestService;
@@ -17,8 +16,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/requests")

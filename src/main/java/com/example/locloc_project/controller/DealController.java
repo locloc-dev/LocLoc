@@ -1,7 +1,7 @@
 package com.example.locloc_project.controller;
 
 import com.example.locloc_project.entity.Deal;
-import com.example.locloc_project.entity.dto.DealResponse;
+import com.example.locloc_project.dto.DealResponse;
 import com.example.locloc_project.mapper.DealMapper;
 import com.example.locloc_project.service.DealService;
 import io.swagger.v3.oas.annotations.Operation;

@@ -1,7 +1,7 @@
 package com.example.locloc_project.mapper;
 
 import com.example.locloc_project.entity.Payment;
-import com.example.locloc_project.entity.dto.PaymentResponse;
+import com.example.locloc_project.dto.PaymentResponse;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
