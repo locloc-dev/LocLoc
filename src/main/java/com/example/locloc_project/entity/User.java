@@ -3,6 +3,10 @@ package com.example.locloc_project.entity;
 import com.example.locloc_project.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
 
 
 @Entity
@@ -29,4 +33,12 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     private Role role;
+
+    @Builder.Default
+    @ColumnDefault("true")
+    private boolean enabled = true;
+
+    @CreationTimestamp
+    @Column(updatable = false)
+    private LocalDateTime createdAt ;
 }

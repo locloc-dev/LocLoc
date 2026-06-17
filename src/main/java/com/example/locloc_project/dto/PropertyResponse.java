@@ -1,7 +1,10 @@
 package com.example.locloc_project.dto;
 
+import com.example.locloc_project.enums.PropertyStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+
+import java.util.List;
 
 @AllArgsConstructor
 @Data
@@ -11,4 +14,6 @@ public class PropertyResponse {
     private String address;
     private String city;
     private Long ownerId;
+    private PropertyStatus status;
+    private List<String> images;
 }

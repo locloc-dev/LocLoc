@@ -1,10 +1,14 @@
 package com.example.locloc_project.service.Impl;
 
+import com.example.locloc_project.dto.PropertyRequest;
 import com.example.locloc_project.dto.PropertyResponse;
 import com.example.locloc_project.entity.Property;
+import com.example.locloc_project.entity.PropertyImage;
 import com.example.locloc_project.entity.User;
-import com.example.locloc_project.entity.dto.PropertyRequest;
+
+import com.example.locloc_project.enums.PropertyStatus;
 import com.example.locloc_project.mapper.PropertyMapper;
+import com.example.locloc_project.repository.PropertyImageRepository;
 import com.example.locloc_project.repository.PropertyRepository;
 import com.example.locloc_project.repository.UserRepository;
 import com.example.locloc_project.service.PropertyService;
@@ -22,6 +26,7 @@ import java.util.List;
 public class PropertyServiceImpl implements PropertyService {
 
     private final PropertyRepository propertyRepository;
+    private final PropertyImageRepository propertyImageRepository;
     private final UserRepository userRepository;
     private final PropertyMapper propertyMapper;
 
@@ -38,9 +43,27 @@ public class PropertyServiceImpl implements PropertyService {
                 .address(request.getAddress())
                 .city(request.getCity())
                 .owner(owner)
+                .status(PropertyStatus.PENDING)
                 .build();
 
-        return propertyMapper.toResponse(propertyRepository.save(property));
+        Property savedProperty = propertyRepository.save(property);
+
+        if (request.getImages() != null) {
+
+            List<PropertyImage> images = request.getImages()
+                    .stream()
+                    .map(url -> {
+                        PropertyImage image = new PropertyImage();
+                        image.setImageUrl(url);
+                        image.setProperty(savedProperty);
+                        return image;
+                    })
+                    .toList();
+
+            propertyImageRepository.saveAll(images);
+            savedProperty.setImages(images);
+        }
+        return propertyMapper.toResponse(savedProperty);
     }
 
     @Override
@@ -86,6 +109,35 @@ public class PropertyServiceImpl implements PropertyService {
                 .map(propertyMapper::toResponse);
     }
 
+    @Override
+    public List<PropertyResponse> getPendingProperties() {
+        return propertyRepository
+                .findByStatus(PropertyStatus.PENDING)
+                .stream()
+                .map(propertyMapper::toResponse)
+                .toList();
+    }
+
+    @Override
+    public PropertyResponse rejectProperty(Long id) {
+
+        Property property = propertyRepository.findById(id).orElseThrow(() -> new RuntimeException("Property not found"));
+
+        property.setStatus(PropertyStatus.REJECTED);
+
+        return propertyMapper.toResponse(propertyRepository.save(property));
+    }
+
+    @Override
+    public PropertyResponse approveProperty(Long id) {
+
+        Property property = propertyRepository.findById(id).orElseThrow(() -> new RuntimeException("Property not found"));
+
+        property.setStatus(PropertyStatus.APPROVED);
+
+        return propertyMapper.toResponse(propertyRepository.save(property));
+    }
+
     // PUBLIC
     @Override
     public PropertyResponse getPropertyById(Long id) {
@@ -93,5 +145,13 @@ public class PropertyServiceImpl implements PropertyService {
                 .orElseThrow(() -> new RuntimeException("Property not found"));
 
         return propertyMapper.toResponse(property);
+    }
+
+    @Override
+    public List<PropertyResponse> getApprovedProperties() {
+        return propertyRepository.findByStatus(PropertyStatus.APPROVED)
+                .stream()
+                .map(propertyMapper::toResponse)
+                .toList();
     }
 }

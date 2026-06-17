@@ -10,4 +10,7 @@ public class RequestResponse {
     private Long id;
     private String status;
     private String type;
+    private String message;
+    private String tenantName;
+    private String tenantEmail;
 }

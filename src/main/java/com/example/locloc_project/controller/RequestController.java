@@ -30,7 +30,7 @@ public class RequestController {
 
     @Operation(summary = "Create a request (USER only)")
     @PostMapping
-    @PreAuthorize("hasRole('USER')")
+    @PreAuthorize("hasRole('TENANT')")
     public RequestResponse createRequest(
             @Valid @RequestBody RequestCreateDTO dto) {
 

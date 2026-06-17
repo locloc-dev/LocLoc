@@ -1,7 +1,7 @@
 package com.example.locloc_project.controller;
 
 import com.example.locloc_project.dto.PropertyResponse;
-import com.example.locloc_project.entity.dto.PropertyRequest;
+import com.example.locloc_project.dto.PropertyRequest;
 import com.example.locloc_project.service.PropertyService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -73,7 +73,36 @@ public class PropertyController {
         return ResponseEntity.ok(propertyService.getAllProperties(pageable));
     }
 
+    @Operation(summary = "Get pending properties")
+    @GetMapping("/pending")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<PropertyResponse>> getPendingProperties() {
+
+        return ResponseEntity.ok(propertyService.getPendingProperties());
+    }
+
+    @Operation(summary = "Approve property")
+    @PutMapping("/{id}/approve")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<PropertyResponse> approveProperty(@PathVariable Long id) {
+        return ResponseEntity.ok(propertyService.approveProperty(id));
+    }
+
+    @Operation(summary = "Reject property")
+    @PutMapping("/{id}/reject")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<PropertyResponse> rejectProperty(@PathVariable Long id) {
+
+        return ResponseEntity.ok(propertyService.rejectProperty(id));
+    }
+
     // -------------------- PUBLIC --------------------
+
+    @Operation(summary = "Browse approved properties (public)")
+    @GetMapping("/approved")
+    public ResponseEntity<List<PropertyResponse>> getApprovedProperties() {
+        return ResponseEntity.ok(propertyService.getApprovedProperties());
+    }
 
     @Operation(summary = "Get property by ID")
     @GetMapping("/{id}")
