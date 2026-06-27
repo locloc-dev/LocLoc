@@ -42,6 +42,7 @@ public class ListingServiceImpl implements ListingService {
 
         Listing listing = Listing.builder()
                 .title(request.getTitle())
+                .description(request.getDescription())
                 .price(request.getPrice())
                 .type(request.getType())
                 .status(ListingStatus.DRAFT)

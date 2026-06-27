@@ -43,7 +43,7 @@ public class PropertyServiceImpl implements PropertyService {
                 .address(request.getAddress())
                 .city(request.getCity())
                 .owner(owner)
-                .status(PropertyStatus.PENDING)
+                .status(PropertyStatus.APPROVED)
                 .build();
 
         Property savedProperty = propertyRepository.save(property);

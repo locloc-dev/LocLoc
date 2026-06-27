@@ -15,5 +15,8 @@ public class PropertyResponse {
     private String city;
     private Long ownerId;
     private PropertyStatus status;
+    private Integer bedrooms;
+    private Integer bathrooms;
+    private Double surface;
     private List<String> images;
 }

@@ -11,5 +11,10 @@ public class PropertyRequest {
     private String description;
     private String address;
     private String city;
+
+    private Integer bedrooms;
+    private Integer bathrooms;
+    private Double surface;
+
     private List<String> images;
 }

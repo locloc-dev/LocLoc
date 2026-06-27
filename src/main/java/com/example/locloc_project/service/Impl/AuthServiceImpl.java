@@ -43,7 +43,7 @@ public class AuthServiceImpl implements AuthService {
 
         String token = jwtService.generateToken(savedUser.getEmail());
 
-        return new AuthResponse(token, user.getRole().name(), savedUser.getId());
+        return new AuthResponse(token, savedUser.getRole().name(), savedUser.getId(), savedUser.getFirstName(), savedUser.getLastName());
     }
 
     @Override
@@ -63,6 +63,6 @@ public class AuthServiceImpl implements AuthService {
 
         String token = jwtService.generateToken(user.getEmail());
 
-        return new AuthResponse(token, user.getRole().name(), user.getId());
+        return new AuthResponse(token, user.getRole().name(), user.getId(), user.getFirstName(), user.getLastName());
     }
 }
