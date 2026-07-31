@@ -4,6 +4,7 @@ import com.example.locloc_project.dto.ListingRequest;
 import com.example.locloc_project.dto.ListingResponse;
 import com.example.locloc_project.entity.Listing;
 import com.example.locloc_project.entity.Property;
+import com.example.locloc_project.exception.ResourceNotFoundException;
 import com.example.locloc_project.filter.ListingFilter;
 import com.example.locloc_project.enums.ListingStatus;
 import com.example.locloc_project.mapper.ListingMapper;
@@ -34,10 +35,10 @@ public class ListingServiceImpl implements ListingService {
         log.info("Creating listing for ownerId: {}", ownerId);
 
         Property property = propertyRepository.findById(request.getPropertyId())
-                .orElseThrow(() -> new RuntimeException("Property not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Property not found"));
 
         if (!property.getOwner().getId().equals(ownerId)) {
-            throw new RuntimeException("You don't own this property");
+            throw new ResourceNotFoundException ("You don't own this property");
         }
 
         Listing listing = Listing.builder()
@@ -55,18 +56,19 @@ public class ListingServiceImpl implements ListingService {
     @Override
     public ListingResponse updateListing(Long id, ListingRequest request, Long ownerId) {
         Listing listing = listingRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Listing not found"));
+                .orElseThrow(() -> new ResourceNotFoundException ("Listing not found"));
 
         if (!listing.getProperty().getOwner().getId().equals(ownerId)) {
-            throw new RuntimeException("You don't own this listing");
+            throw new ResourceNotFoundException ("You don't own this listing");
         } else if (listing.getStatus() != ListingStatus.DRAFT) {
-            throw new RuntimeException("Only DRAFT listings can be updated");
+            throw new ResourceNotFoundException ("Only DRAFT listings can be updated");
         }
 
         listing.setTitle(request.getTitle());
         listing.setPrice(request.getPrice());
         listing.setType(request.getType());
         listing.setStatus(ListingStatus.DRAFT);
+        listing.setDescription(request.getDescription());
 
         return listingMapper.toResponse(listingRepository.save(listing));
     }
@@ -74,14 +76,14 @@ public class ListingServiceImpl implements ListingService {
     @Override
     public ListingResponse submitListing(Long id, Long ownerId) {
         Listing listing = listingRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Listing not found"));
+                .orElseThrow(() -> new ResourceNotFoundException ("Listing not found"));
 
         if (!listing.getProperty().getOwner().getId().equals(ownerId)) {
-            throw new RuntimeException("You don't own this listing");
+            throw new ResourceNotFoundException ("You don't own this listing");
         }
 
         if (listing.getStatus() != ListingStatus.DRAFT) {
-            throw new RuntimeException("Only DRAFT listings can be submitted");
+            throw new ResourceNotFoundException ("Only DRAFT listings can be submitted");
         }
 
         listing.setStatus(ListingStatus.PENDING);
@@ -101,10 +103,10 @@ public class ListingServiceImpl implements ListingService {
     @Override
     public void deleteListing(Long id, Long ownerId) {
         Listing listing = listingRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Listing not found"));
+                .orElseThrow(() -> new ResourceNotFoundException ("Listing not found"));
 
         if (!listing.getProperty().getOwner().getId().equals(ownerId)) {
-            throw new RuntimeException("You don't own this listing");
+            throw new ResourceNotFoundException ("You don't own this listing");
         }
 
         listingRepository.delete(listing);
@@ -119,10 +121,10 @@ public class ListingServiceImpl implements ListingService {
     @Override
     public ListingResponse approveListing(Long id) {
         Listing listing = listingRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Listing not found"));
+                .orElseThrow(() -> new ResourceNotFoundException ("Listing not found"));
 
         if (listing.getStatus() != ListingStatus.PENDING) {
-            throw new RuntimeException("Only PENDING listings can be approved");
+            throw new ResourceNotFoundException ("Only PENDING listings can be approved");
         }
 
         listing.setStatus(ListingStatus.APPROVED);
@@ -134,10 +136,10 @@ public class ListingServiceImpl implements ListingService {
     @Override
     public ListingResponse rejectListing(Long id) {
         Listing listing = listingRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Listing not found"));
+                .orElseThrow(() -> new ResourceNotFoundException ("Listing not found"));
 
         if (listing.getStatus() != ListingStatus.PENDING) {
-            throw new RuntimeException("Only PENDING listings can be rejected");
+            throw new ResourceNotFoundException ("Only PENDING listings can be rejected");
         }
 
         listing.setStatus(ListingStatus.REJECTED);
@@ -149,10 +151,10 @@ public class ListingServiceImpl implements ListingService {
     @Override
     public ListingResponse markAsRented(Long id) {
         Listing listing = listingRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Listing not found"));
+                .orElseThrow(() -> new ResourceNotFoundException ("Listing not found"));
 
         if (listing.getStatus() != ListingStatus.APPROVED) {
-            throw new RuntimeException("Only APPROVED listings can be marked as rented");
+            throw new ResourceNotFoundException ("Only APPROVED listings can be marked as rented");
         }
 
         listing.setStatus(ListingStatus.RENTED);
@@ -176,10 +178,10 @@ public class ListingServiceImpl implements ListingService {
     @Override
     public ListingResponse getListingById(Long id) {
         Listing listing = listingRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Listing not found"));
+                .orElseThrow(() -> new ResourceNotFoundException ("Listing not found"));
 
         if (listing.getStatus() != ListingStatus.APPROVED) {
-            throw new RuntimeException("Listing not available");
+            throw new ResourceNotFoundException ("Listing not available");
         }
 
         return listingMapper.toResponse(listing);

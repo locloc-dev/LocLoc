@@ -3,8 +3,10 @@ package com.example.locloc_project.controller;
 
 import com.example.locloc_project.dto.ListingRequest;
 import com.example.locloc_project.dto.ListingResponse;
+import com.example.locloc_project.entity.User;
 import com.example.locloc_project.filter.ListingFilter;
 import com.example.locloc_project.service.ListingService;
+import com.example.locloc_project.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -19,13 +21,14 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/listings")
+@RequestMapping("/api/listings")
 @RequiredArgsConstructor
 @Slf4j
 @Tag(name = "Listing", description = "Listing management APIs")
 public class ListingController {
 
     private final ListingService listingService;
+    private final UserService userService;
 
     // OWNER
 
@@ -33,10 +36,9 @@ public class ListingController {
     @PostMapping
     @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<ListingResponse> createListing(
-            @Valid @RequestBody ListingRequest request,
-            // a modifier apres la mis en place de spring security
-            @RequestParam Long ownerId) {
-        return ResponseEntity.ok(listingService.createListing(request, ownerId));
+            @Valid @RequestBody ListingRequest request) {
+        User currentUser = userService.getCurrentUser();
+        return ResponseEntity.ok(listingService.createListing(request, currentUser.getId()));
     }
 
     @Operation(summary = "Update an existing listing (OWNER only)")
@@ -44,35 +46,35 @@ public class ListingController {
     @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<ListingResponse> updateListing(
             @PathVariable Long id,
-            @Valid @RequestBody ListingRequest request,
-            @RequestParam Long ownerId) {
-        return ResponseEntity.ok(listingService.updateListing(id, request, ownerId));
+            @Valid @RequestBody ListingRequest request) {
+        User currentUser = userService.getCurrentUser();
+        return ResponseEntity.ok(listingService.updateListing(id, request, currentUser.getId()));
     }
 
     @Operation(summary = "Submit a listing for review (OWNER only)")
     @PatchMapping("/{id}/submit")
     @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<ListingResponse> submitListing(
-            @PathVariable Long id,
-            @RequestParam Long ownerId) {
-        return ResponseEntity.ok(listingService.submitListing(id, ownerId));
+            @PathVariable Long id) {
+        User currentUser = userService.getCurrentUser();
+        return ResponseEntity.ok(listingService.submitListing(id, currentUser.getId()));
     }
 
     @Operation(summary = "Delete a listing (OWNER only)")
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<Void> deleteListing(
-            @PathVariable Long id,
-            @RequestParam Long ownerId) {
-        listingService.deleteListing(id, ownerId);
+            @PathVariable Long id) {
+        User currentUser = userService.getCurrentUser();
+        listingService.deleteListing(id, currentUser.getId());
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/my")
     @PreAuthorize("hasRole('OWNER')")
-    public ResponseEntity<List<ListingResponse>> getMyListings(
-            @RequestParam Long ownerId) {
-        return ResponseEntity.ok(listingService.getMyListings(ownerId));
+    public ResponseEntity<List<ListingResponse>> getMyListings() {
+        User currentUser = userService.getCurrentUser();
+        return ResponseEntity.ok(listingService.getMyListings(currentUser.getId()));
     }
 
     // ADMIN

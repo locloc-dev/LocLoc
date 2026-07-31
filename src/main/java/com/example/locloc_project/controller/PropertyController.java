@@ -2,7 +2,9 @@ package com.example.locloc_project.controller;
 
 import com.example.locloc_project.dto.PropertyResponse;
 import com.example.locloc_project.dto.PropertyRequest;
+import com.example.locloc_project.entity.User;
 import com.example.locloc_project.service.PropertyService;
+import com.example.locloc_project.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -24,6 +26,7 @@ import java.util.List;
 public class PropertyController {
 
     private final PropertyService propertyService;
+    private final UserService userService;
 
     // OWNER
 
@@ -31,9 +34,9 @@ public class PropertyController {
     @PostMapping
     @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<PropertyResponse> createProperty(
-            @Valid @RequestBody PropertyRequest request,
-            @RequestParam Long ownerId) { // temporaire, à remplacer par l'ID de l'utilisateur connecté après la mise en place de Spring Security
-        return ResponseEntity.ok(propertyService.createProperty(request, ownerId));
+            @Valid @RequestBody PropertyRequest request) {
+        User currentUser = userService.getCurrentUser();
+        return ResponseEntity.ok(propertyService.createProperty(request, currentUser.getId()));
     }
 
     @Operation(summary = "Update a property (OWNER only)")
@@ -41,27 +44,27 @@ public class PropertyController {
     @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<PropertyResponse> updateProperty(
             @PathVariable Long id,
-            @Valid @RequestBody PropertyRequest request,
-            @RequestParam Long ownerId) {
-        return ResponseEntity.ok(propertyService.updateProperty(id, request, ownerId));
+            @Valid @RequestBody PropertyRequest request) {
+        User currentUser = userService.getCurrentUser();
+        return ResponseEntity.ok(propertyService.updateProperty(id, request, currentUser.getId()));
     }
 
     @Operation(summary = "Delete a property (OWNER only)")
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<Void> deleteProperty(
-            @PathVariable Long id,
-            @RequestParam Long ownerId) {
-        propertyService.deleteProperty(id, ownerId);
+            @PathVariable Long id) {
+        User currentUser = userService.getCurrentUser();
+        propertyService.deleteProperty(id, currentUser.getId());
         return ResponseEntity.noContent().build();
     }
 
     @Operation(summary = "Get my properties (OWNER only)")
     @GetMapping("/my")
     @PreAuthorize("hasRole('OWNER')")
-    public ResponseEntity<List<PropertyResponse>> getMyProperties(
-            @RequestParam Long ownerId) {
-        return ResponseEntity.ok(propertyService.getMyProperties(ownerId));
+    public ResponseEntity<List<PropertyResponse>> getMyProperties() {
+        User currentUser = userService.getCurrentUser();
+        return ResponseEntity.ok(propertyService.getMyProperties(currentUser.getId()));
     }
 
     // -------------------- ADMIN --------------------

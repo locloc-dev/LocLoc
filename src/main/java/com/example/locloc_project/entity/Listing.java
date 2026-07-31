@@ -13,7 +13,8 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder@Table(name = "listings")
+@Builder
+@Table(name = "listings")
 public class Listing {
 
     @Id
